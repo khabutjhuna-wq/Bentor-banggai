@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Antar Jemput & Carter Banggai Laut</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{background:#f3f4f6;margin:0;padding:12px;color:#111}
+.app{max-width:460px;margin:auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.head{background:#059669;color:#fff;padding:16px 16px 12px;text-align:center}
+.head h2{margin:0;font-size:18px}
+.head p{margin:4px 0 12px;font-size:12px;opacity:.9}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(0,0,0,.15);padding:5px;border-radius:12px}
+.tab{border:none;padding:9px;border-radius:9px;font-weight:700;font-size:13px;background:transparent;color:#fff}
+.tab.active{background:#fff;color:#059669}
+.body{padding:15px}
+.info-pp{background:#fef3c7;color:#92400e;font-size:12px;padding:8px 10px;border-radius:8px;margin-bottom:10px;display:none;font-weight:600}
+.card{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:10px;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:#d1fae5;color:#065f46}
+.del{background:#fee2e2;color:#dc2626;border:none;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700}
+select,input{width:100%;padding:9px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;background:#fff;margin-bottom:6px}
+input{font-size:13px;margin-bottom:0}
+.add{width:100%;padding:10px;background:#eff6ff;color:#2563eb;border:1.5px dashed #93c5fd;border-radius:10px;font-weight:700;font-size:13px;margin-bottom:12px}
+.box{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:8px}
+.info b{display:block;font-size:14px}
+.info span{font-size:11px;color:#6b7280}
+.step{display:flex;align-items:center;gap:10px}
+.btn{width:32px;height:32px;border-radius:50%;border:none;background:#10b981;color:#fff;font-size:18px;font-weight:700}
+.min{background:#e5e7eb;color:#374151}
+.val{font-size:15px;font-weight:700;min-width:22px;text-align:center}
+.sum{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px;margin-top:10px}
+.row{display:flex;justify-content:space-between;font-size:13px;color:#065f46;margin-bottom:4px}
+.tot{display:flex;justify-content:space-between;font-size:17px;font-weight:800;color:#047857;border-top:1px dashed #6ee7b7;padding-top:8px;margin-top:6px}
+.wa{width:100%;border:none;background:#25D366;color:#fff;font-weight:700;font-size:15px;padding:14px;border-radius:12px;margin-top:12px}
+.rst{width:100%;background:none;border:none;color:#6b7280;font-size:12px;margin-top:8px;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="head">
+    <h2>Antar Jemput Banggai Laut</h2>
+    <p>Pilih layanan, hitung tarif otomatis & pesan WA</p>
+    <div class="tabs">
+      <button type="button" class="tab active" id="t-antar" onclick="setMode('antar')">Antar Saja</button>
+      <button type="button" class="tab" id="t-pp" onclick="setMode('pp')">Carter / PP</button>
+    </div>
+  </div>
+  <div class="body">
+    <div class="info-pp" id="info-pp">Mode Carter / PP: Jarak pulang ke asal + biaya tunggu.</div>
+    <div id="rute">
+      <div class="card">
+        <div class="top"><span class="tag">Titik Jemput (A)</span></div>
+        <select class="lok" onchange="hitung()">
+          <option value="0" selected>Jl. Baru</option>
+          <option value="900">Boneaka</option>
+          <option value="1200">Pasar Tua</option>
+          <option value="2100">Pasar Baru</option>
+          <option value="2700">Kilo 1</option>
+          <option value="2900">Mbeang</option>
+          <option value="3100">Bobolon</option>
+          <option value="4700">Tinakin Laut</option>
+          <option value="16700">Adean</option>
+        </select>
+        <input type="text" class="det" placeholder="Patokan jemput (mis: Depan Toko...)" oninput="hitung()">
+      </div>
+      <div class="card">
+        <div class="top"><span class="tag">Tujuan (B)</span></div>
+        <select class="lok" onchange="hitung()">
+          <option value="0">Jl. Baru</option>
+          <option value="900" selected>Boneaka</option>
+          <option value="1200">Pasar Tua</option>
+          <option value="2100">Pasar Baru</option>
+          <option value="2700">Kilo 1</option>
+          <option value="2900">Mbeang</option>
+          <option value="3100">Bobolon</option>
+          <option value="4700">Tinakin Laut</option>
+          <option value="16700">Adean</option>
+        </select>
+        <input type="text" class="det" placeholder="Alamat/patokan tujuan..." oninput="hitung()">
+      </div>
+    </div>
+    <button type="button" class="add" onclick="tambah()">+ Tambah Singgah (+Rp 1.000 / singgah)</button>
+    <div class="box">
+      <div class="info"><b>Dewasa</b><span>Rp 4.500 / org (>1 org: jarak +50%)</span></div>
+      <div class="step">
+        <button type="button" class="btn min" onclick="ubah('dewasa',-1)">-</button>
+        <span class="val" id="v-dewasa">1</span>
+        <button type="button" class="btn" onclick="ubah('dewasa',1)">+</button>
+      </div>
+    </div>
+    <div class="box">
+      <div class="info"><b>Anak Kecil</b><span>Rp 3.000 / anak (+jarak +50%)</span></div>
+      <div class="step">
+        <button type="button" class="btn min" onclick="ubah('anak',-1)">-</button>
+        <span class="val" id="v-anak">0</span>
+        <button type="button" class="btn" onclick="ubah('anak',1)">+</button>
+      </div>
+    </div>
+    <div class="box">
+      <div class="info"><b>Berat Barang (kg)</b><span>Min. 20 kg = Rp 3.000 (+jarak +50%)</span></div>
+      <div class="step">
+        <button type="button" class="btn min" onclick="ubah('berat',-5)">-</button>
+        <span class="val" id="v-berat">0</span>
+        <button type="button" class="btn" onclick="ubah('berat',5)">+</button>
+      </div>
+    </div>
+    <div class="box">
+      <div class="info"><b>Rute Zig-Zag (Kali)</b><span>1x = Rp 5.000 | 2x = Rp 7.500 (+50%)</span></div>
+      <div class="step">
+        <button type="button" class="btn min" onclick="ubah('zigzag',-1)">-</button>
+        <span class="val" id="v-zigzag">0</span>
+        <button type="button" class="btn" onclick="ubah('zigzag',1)">+</button>
+      </div>
+    </div>
+    <div class="box" id="box-tunggu" style="display:none">
+      <div class="info"><b>Waktu Tunggu Carter (Menit)</b><span>Per 30 mnt = Rp 5.000</span></div>
+      <div class="step">
+        <button type="button" class="btn min" onclick="ubah('tunggu',-15)">-</button>
+        <span class="val" id="v-tunggu">0</span>
+        <button type="button" class="btn" onclick="ubah('tunggu',15)">+</button>
+      </div>
+    </div>
+    <div class="sum">
+      <div class="row"><span>Layanan:</span><b id="o-mode">Antar Saja</b></div>
+      <div class="row"><span>Total Jarak:</span><b id="o-jarak">900 m</b></div>
+      <div class="row"><span id="lbl-jarak">Biaya Jarak (Rp 2,5/m):</span><b id="o-bjarak">Rp 2.250</b></div>
+      <div class="row"><span>Penumpang:</span><b id="o-bpen">Rp 4.500</b></div>
+      <div class="row"><span id="lbl-eks">Singgah, Zig-Zag & Barang:</span><b id="o-beks">Rp 0</b></div>
+      <div class="tot"><span>TOTAL BAYAR</span><span id="o-tot">Rp 6.750</span></div>
+    </div>
+    <button type="button" class="wa" onclick="kirimWA()">Pesan via WhatsApp (085256295878)</button>
+    <button type="button" class="rst" onclick="location.reload()">Reset Semua</button>
+  </div>
+</div>
+
+<script>
+var mode="antar",d={dewasa:1,anak:0,berat:0,zigzag:0,tunggu:0},pesan="";
+var opsi='<option value="0">Jl. Baru</option><option value="900">Boneaka</option><option value="1200">Pasar Tua</option><option value="2100">Pasar Baru</option><option value="2700">Kilo 1</option><option value="2900">Mbeang</option><option value="3100">Bobolon</option><option value="4700">Tinakin Laut</option><option value="16700">Adean</option>';
+function setMode(m){
+  mode=m;
+  var pp=(m==="pp");
+  document.getElementById("t-antar").className=pp?"tab":"tab active";
+  document.getElementById("t-pp").className=pp?"tab active":"tab";
+  document.getElementById("info-pp").style.display=pp?"block":"none";
+  document.getElementById("box-tunggu").style.display=pp?"flex":"none";
+  document.getElementById("o-mode").textContent=pp?"Carter / PP (Pulang ke Asal)":"Antar Saja";
+  document.getElementById("lbl-eks").textContent=pp?"Singgah, Zig-Zag, Barang & Tunggu:":"Singgah, Zig-Zag & Barang:";
+  if(!pp){d.tunggu=0;document.getElementById("v-tunggu").textContent="0";}
+  hitung();
+}
+function ubah(k,n){d[k]=Math.max(0,d[k]+n);document.getElementById("v-"+k).textContent=d[k];hitung();}
+function tambah(){
+  var l=document.getElementById("rute"),n=l.children.length,h=String.fromCharCode(65+n);
+  var c=document.createElement("div");c.className="card";
+  c.innerHTML='<div class="top"><span class="tag">Singgah '+n+' ('+h+')</span><button type="button" class="del" onclick="hapus(this)">Hapus</button></div><select class="lok" onchange="hitung()">'+opsi+'</select><input type="text" class="det" placeholder="Alamat titik '+h+'..." oninput="hitung()">';
+  l.appendChild(c);hitung();
+}
+function hapus(b){
+  b.closest(".card").remove();
+  document.querySelectorAll("#rute .tag").forEach(function(t,i){t.textContent=i===0?"Titik Jemput (A)":"Singgah "+i+" ("+String.fromCharCode(65+i)+")";});
+  hitung();
+}
+function rp(x){return "Rp "+Math.round(x).toLocaleString("id-ID");}
+function hitung(){
+  var loks=document.querySelectorAll(".lok"),dets=document.querySelectorAll(".det"),m=0,rt=[];
+  loks.forEach(function(el,i){
+    var nm=el.options[el.selectedIndex].text,ct=dets[i].value.trim();
+    rt.push(nm+(ct?" ("+ct+")":""));
+    if(i>0)m+=Math.abs(parseFloat(loks[i-1].value)-parseFloat(el.value));
+  });
+  var pp=(mode==="pp");
+  if(pp&&loks.length>1){
+    m+=Math.abs(parseFloat(loks[0].value)-parseFloat(loks[loks.length-1].value));
+  }
+  var jmlSinggah=Math.max(0,loks.length-2),bSinggah=jmlSinggah*1000;
+  var bZigzag=d.zigzag>0?5000+((d.zigzag-1)*2500):0;
+  var dasar=m*2.5,plus=(d.dewasa+d.anak>1)||(d.berat>=20),bj=plus?dasar*1.5:dasar;
+  var bp=(d.dewasa*4500)+(d.anak*3000),bb=Math.floor(d.berat/20)*3000,bt=pp?Math.floor(d.tunggu/30)*5000:0;
+  var ekstra=bSinggah+bZigzag+bb+bt,tot=bj+bp+ekstra;
+  var km=(m/1000).toFixed(1).replace(".",",");
+  document.getElementById("o-jarak").textContent=m.toLocaleString("id-ID")+" m ("+km+" km)"+(pp?" [PP]":"");
+  document.getElementById("lbl-jarak").textContent=plus?"Biaya Jarak (+50% beban):":"Biaya Jarak (Rp 2,5/m):";
+  document.getElementById("o-bjarak").textContent=rp(bj);
+  document.getElementById("o-bpen").textContent=rp(bp);
+  document.getElementById("o-beks").textContent=rp(ekstra);
+  document.getElementById("o-tot").textContent=rp(tot);
+  var jns=pp?"CARTER / PP (Pulang ke Asal)":"ANTAR SAJA";
+  var ruteTxt=rt.join(" -> ")+(pp&&rt.length>0?" -> "+rt[0]:"");
+  var msg="Halo, saya mau pesan "+jns+":\n\nRute: "+ruteTxt+"\nJarak: "+m+" m ("+rp(bj)+(plus?" +50%":"")+")\nSinggah: "+jmlSinggah+" titik ("+rp(bSinggah)+")\nZig-Zag: "+d.zigzag+"x ("+rp(bZigzag)+")\nPenumpang: "+d.dewasa+" Dewasa, "+d.anak+" Anak ("+rp(bp)+")\nBarang: "+d.berat+" kg ("+rp(bb)+")"+(pp?"\nWaktu Tunggu: "+d.tunggu+" mnt ("+rp(bt)+")":"")+"\nTOTAL BAYAR: "+rp(tot);
+  pesan=encodeURIComponent(msg);
+}
+function kirimWA(){hitung();window.location.href="whatsapp://send?phone=6285256295878&text="+pesan;}
+hitung();
+</script>
+</body>
+</html>
+
